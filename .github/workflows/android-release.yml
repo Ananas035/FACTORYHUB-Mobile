@@ -19,8 +19,6 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      FACTORYHUB_KEYSTORE_PROPERTIES: ${{ runner.temp }}/keystore.properties
-      KEYSTORE_PATH: ${{ runner.temp }}/factoryhub-release.keystore
       EXPO_NO_TELEMETRY: "1"
 
     steps:
@@ -57,6 +55,8 @@ jobs:
           ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          FACTORYHUB_KEYSTORE_PROPERTIES: ${{ runner.temp }}/keystore.properties
+          KEYSTORE_PATH: ${{ runner.temp }}/factoryhub-release.keystore
         shell: bash
         run: |
           set -euo pipefail
@@ -87,6 +87,7 @@ jobs:
           }
 
           path = os.environ["FACTORYHUB_KEYSTORE_PROPERTIES"]
+
           with open(path, "w", encoding="utf-8") as f:
               for key, value in values.items():
                   f.write(f"{key}={escape(value)}\n")
@@ -95,10 +96,14 @@ jobs:
           PY
 
       - name: Generate Android project
+        env:
+          FACTORYHUB_KEYSTORE_PROPERTIES: ${{ runner.temp }}/keystore.properties
         run: npx expo prebuild --platform android --non-interactive --clean
 
       - name: Build signed Release APK
         working-directory: android
+        env:
+          FACTORYHUB_KEYSTORE_PROPERTIES: ${{ runner.temp }}/keystore.properties
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
@@ -109,6 +114,8 @@ jobs:
           test -f "$APK"
 
           APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)"
+          test -n "$APKSIGNER"
+
           "$APKSIGNER" verify --print-certs "$APK"
 
       - name: Publish GitHub Release
