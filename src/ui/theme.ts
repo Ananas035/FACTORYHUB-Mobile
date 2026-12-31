@@ -38,6 +38,18 @@ export const fonts = {
   arabicBold: 'NotoSansArabic_700Bold',
 } as const;
 
+export type FontWeightName = 'regular' | 'semibold' | 'bold' | 'extraBold';
+
+export function fontFamilyFor(language: 'ar' | 'en', weight: FontWeightName): string {
+  if (language === 'ar') {
+    return weight === 'regular' ? fonts.arabicRegular : fonts.arabicBold;
+  }
+  if (weight === 'semibold') return fonts.semibold;
+  if (weight === 'bold') return fonts.bold;
+  if (weight === 'extraBold') return fonts.extraBold;
+  return fonts.regular;
+}
+
 export const paperTheme: MD3Theme = {
   ...MD3LightTheme,
   roundness: 14,

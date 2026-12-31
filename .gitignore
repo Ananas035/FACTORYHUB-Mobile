@@ -34,6 +34,7 @@ yarn-error.*
 .env*.local
 
 # typescript
+.test-build/
 *.tsbuildinfo
 
 # generated native folders
@@ -42,3 +43,30 @@ yarn-error.*
 
 # stray local artifact
 partition_identifier_*
+
+
+# ===========================================================================
+# Gpt edites
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Android signing credentials
+*.keystore
+*.gradle.properties
+key.properties
+
+# Local databases and backups
+*.db
+*.sqlite
+*.sqlite3
+*.factoryhub
+
+# Local logs
+*.log
+*.jsonl
+
+# Local credentials
+credentials.json
+secrets/

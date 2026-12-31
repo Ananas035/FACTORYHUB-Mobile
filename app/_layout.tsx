@@ -5,6 +5,7 @@ import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { PaperProvider } from 'react-native-paper';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { AppProvider } from '../src/core/AppProvider';
 import { palette, paperTheme } from '../src/ui/theme';
 
 export default function RootLayout() {
@@ -28,8 +29,16 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <PaperProvider theme={paperTheme}>
-        <StatusBar style="light" />
-        <Stack screenOptions={{ headerShown: false }} />
+        <AppProvider>
+          <StatusBar style="light" />
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              contentStyle: { backgroundColor: palette.background },
+              animation: 'slide_from_right',
+            }}
+          />
+        </AppProvider>
       </PaperProvider>
     </SafeAreaProvider>
   );

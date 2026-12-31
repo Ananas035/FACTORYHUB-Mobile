@@ -44,7 +44,7 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "lint": "expo lint",
-    "test": "jest",
+    "test": "node scripts/run-tests.mjs",
     "prebuild": "expo prebuild --platform android"
   },
   "private": true
